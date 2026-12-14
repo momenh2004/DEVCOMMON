@@ -25,15 +25,8 @@ Projet de TP web noté (HTML, CSS, Bootstrap, JavaScript), accompagné d'une API
 
 ```
 DEVCOMMON/
-├── frontend/
-│   ├── index.html                 Page d'accueil (landing)
-│   ├── pages/                     login, register, home, post, profile,
-│   │                              discuss, notifications, settings, explore
-│   └── css/
-│       ├── base/tokens.css        Variables de design (couleurs, espacements)
-│       ├── components/            shell.css (sidebar, topbar), theme.css
-│       └── pages/                 Un fichier CSS par page
 ├── backend/
+│   ├── public/                    Front-end (index.html, pages/, css/)
 │   ├── src/
 │   │   ├── server.js              Point d'entrée Express
 │   │   ├── db.js                  Pool de connexions MySQL
@@ -83,6 +76,7 @@ Depuis le dossier `backend`, dans cet ordre :
 mysql -u root -p devcommon < db/schema.sql
 mysql -u root -p devcommon < db/002_tags_likes_follows.sql
 mysql -u root -p devcommon < db/003_sessions.sql
+mysql -u root -p devcommon < db/004_trigger_mysql.sql
 ```
 
 Tables créées : `users`, `posts`, `comments` (avec `parent_id` pour les réponses), `tags`, `post_tags`, `likes`, `follows` (avec un trigger interdisant de se suivre soi-même) et `sessions`. Toutes les clés étrangères utilisent `ON DELETE CASCADE`.
@@ -116,7 +110,7 @@ Depuis `backend` :
 npm run dev
 ```
 
-Le serveur affiche `DEVCOMMON sur http://localhost:3000`. Il sert aussi le dossier `frontend/`, donc tout tourne sur une seule origine :
+Le serveur affiche `DEVCOMMON sur http://localhost:3000`. Il sert aussi le dossier `backend/public/`, donc tout tourne sur une seule origine :
 
 - Accueil : <http://localhost:3000/>
 - Pages : <http://localhost:3000/pages/login.html>, `home.html`, etc.

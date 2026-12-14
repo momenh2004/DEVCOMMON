@@ -30,14 +30,3 @@ CREATE TABLE follows (
   FOREIGN KEY (follower_id) REFERENCES users(id) ON DELETE CASCADE,
   FOREIGN KEY (followed_id) REFERENCES users(id) ON DELETE CASCADE
 );
-
-DELIMITER //
-CREATE TRIGGER follows_no_self
-BEFORE INSERT ON follows
-FOR EACH ROW
-BEGIN
-  IF NEW.follower_id = NEW.followed_id THEN
-    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'A user cannot follow themselves';
-  END IF;
-END//
-DELIMITER ;
